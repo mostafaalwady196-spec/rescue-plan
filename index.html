@@ -314,14 +314,14 @@ function chartSvg(days){
   return'<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="دقائق المذاكرة كل يوم">'+
     '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></linearGradient></defs>'+
     '<path d="'+area+'" fill="url(#ag)"/>'+
-    '<path d="'+line+'" fill="none" stroke="#63A4FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+
-    pts.map(function(p){return'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.5" fill="#63A4FF"/>'}).join('')+labels+'</svg>';
+    '<path d="'+line+'" fill="none" stroke="var(--accent2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+
+    pts.map(function(p){return'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.5" fill="var(--accent2)"/>'}).join('')+labels+'</svg>';
 }
 function gaugeSvg(pct){
   var r=64,c=Math.PI*r,dash=(c*Math.min(100,Math.max(0,pct))/100).toFixed(1);
   return'<svg viewBox="0 0 180 118" role="img" aria-label="'+pct+'٪ اتنفّذ">'+
-    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="15" stroke-linecap="round"/>'+
-    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="#2F7BFF" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+dash+' '+c.toFixed(1)+'"/>'+
+    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="var(--line2)" stroke-width="15" stroke-linecap="round"/>'+
+    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="var(--accent)" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+dash+' '+c.toFixed(1)+'"/>'+
     '<text class="val" x="90" y="84" text-anchor="middle">'+pct+'٪</text>'+
     '<text class="lbl" x="90" y="106" text-anchor="middle">من الخطة اتنفّذ</text></svg>';
 }
