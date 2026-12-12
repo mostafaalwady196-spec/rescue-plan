@@ -218,6 +218,17 @@ select{width:100%;font:inherit;font-family:inherit;color:var(--ink);background:v
     <p class="hint" id="ttmsg"></p>
   </div>
   <div class="card"><h2><span class="dot"></span>الجدول</h2><div id="ttlist"></div></div>
+  <div class="card">
+    <h2><span class="dot"></span>اقرأ الجدول من صورة</h2>
+    <p class="hint" style="margin:0 0 12px">صوّر جدولك أو ارفع صورته، والموقع يقراه بمفتاح Gemini بتاعك ويوريك قراءته قبل ما تحفظها. المفتاح بيتخزن على جهازك بس ومش بيتبعت لحد غير Google.</p>
+    <div class="g">
+      <div class="full"><label for="gkey">مفتاح Gemini API</label><input id="gkey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false"></div>
+      <div class="full"><label for="gfile">صورة الجدول</label><input id="gfile" type="file" accept="image/*" capture="environment"></div>
+    </div>
+    <div class="row"><button class="btn" id="gsave">احفظ المفتاح</button><button class="btn ghost" id="gread">اقرأ الجدول</button></div>
+    <p class="hint" id="gmsg"></p>
+    <div id="gprev"></div>
+  </div>
 </section>
 </div>
 
@@ -321,7 +332,7 @@ function gaugeSvg(pct){
   var r=64,c=Math.PI*r,dash=(c*Math.min(100,Math.max(0,pct))/100).toFixed(1);
   return'<svg viewBox="0 0 180 118" role="img" aria-label="'+pct+'٪ اتنفّذ">'+
     '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="var(--line2)" stroke-width="15" stroke-linecap="round"/>'+
-    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="var(--accent)" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+dash+' '+c.toFixed(1)+'"/>'+
+    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="var(--accent)" stroke-width="15" stroke-linecap="'+(pct>0?'round':'butt')+'" stroke-dasharray="'+dash+' '+c.toFixed(1)+'"/>'+
     '<text class="val" x="90" y="84" text-anchor="middle">'+pct+'٪</text>'+
     '<text class="lbl" x="90" y="106" text-anchor="middle">من الخطة اتنفّذ</text></svg>';
 }
@@ -417,7 +428,91 @@ $('#reset').addEventListener('click',function(){
   renderList();renderEdit();renderTimetable();tab('data');
   $('#datamsg').textContent='اتمسح كله. ابدأ من جديد.';
 });
-applyTheme();renderList();
+/* ---------- قراءة الجدول من صورة (Gemini) ---------- */
+var GKEY='rescue-plan-key';
+function gkey(){try{return localStorage.getItem(GKEY)||''}catch(e){return''}}
+function gset(k){try{localStorage.setItem(GKEY,k)}catch(e){}}
+var GP=[];
+function gmsg(t,ok){var m=$('#gmsg');m.textContent=t;m.style.color=ok?'var(--accent2)':'var(--mute)'}
+function ginit(){if(gkey()){$('#gkey').placeholder='مفتاح محفوظ على الجهاز — سيبه فاضي عشان تكمّل بيه';}}
+$('#gsave').addEventListener('click',function(){var v=$('#gkey').value.trim();if(!v){gmsg(gkey()?'فيه مفتاح محفوظ بالفعل.':'اكتب المفتاح الأول.');return}gset(v);$('#gkey').value='';gmsg('اتحفظ المفتاح على جهازك بس.',1);ginit()});
+function fileB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var s=String(r.result),i=s.indexOf(',');res(s.slice(i+1))};r.onerror=rej;r.readAsDataURL(f)})}
+function arNum(s){return String(s||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})}
+function normTime(s){var t=arNum(String(s||'')).replace(/[^0-9:]/g,'');var a=t.split(':');if(a.length<2)return'';var h=+a[0],m=+a[1]||0;if(h<8&&/pm|م/i.test(String(s)))h+=12;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+function dayNum(v){var s=String(v==null?'':v);var names=['الأحد','الاحد','أحد','الاثنين','الاتنين','اثنين','الثلاثاء','ثلاثاء','الأربعاء','الاربعاء','أربعاء','الخميس','خميس','الجمعة','جمعة','السبت','سبت'];var map={0:0,1:1,2:2,3:3,4:4,5:5,6:6};if(/^\d+$/.test(arNum(s))){var n=+arNum(s);return n>=0&&n<=6?n:0}for(var i=0;i<names.length;i++){if(s.indexOf(names[i])>=0){return [0,0,0,1,1,1,2,2,2,3,3,3,4,4,5,5,6,6][i]}}return 0}
+function parseSlots(txt){
+  var t=String(txt||'').trim();
+  var a=t.indexOf('['),b=t.lastIndexOf(']');
+  if(a>=0&&b>a)t=t.slice(a,b+1);
+  var arr;try{arr=JSON.parse(t)}catch(e){return[]}
+  if(!Array.isArray(arr))return[];
+  return arr.map(function(x){return{day:dayNum(x.day!=null?x.day:x.day_of_week),from:normTime(x.from||x.start),to:normTime(x.to||x.end),title:String(x.title||x.name||'').slice(0,40)}}).filter(function(s){return s.from&&s.to&&s.to>s.from});
+}
+function gemPrompt(){
+  return 'اقرأ جدول المحاضرات الأسبوعي من الصورة. رجّع JSON فقط، مصفوفة من العناصر بالشكل: '+
+  '[{"day":"السبت","from":"09:00","to":"10:00","title":"CT"}] '+
+  'day لازم يكون واحد من: الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس، الجمعة، السبت. '+
+  'from و to بصيغة 24 ساعة HH:MM. title اسم المادة أو المحاضرة زي ما هو مكتوب، أو فاضي لو مش واضح. '+
+  'لو الصورة فيها أكتر من جدول، خد الجدول الأسبوعي. متكتبش أي كلام برّه الـ JSON.';
+}
+async function gemRead(file){
+  var key=gkey();
+  if(!key)throw new Error('محتاج مفتاح Gemini الأول.');
+  var b64=await fileB64(file);
+  var body={contents:[{parts:[{text:gemPrompt()},{inline_data:{mime_type:file.type||'image/jpeg',data:b64}}]}],generationConfig:{temperature:0,responseMimeType:'application/json'}};
+  var models=['gemini-2.5-flash','gemini-2.0-flash','gemini-1.5-flash'];
+  var last='';
+  for(var i=0;i<models.length;i++){
+    var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+models[i]+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===404){last='model';continue}
+    var j=await r.json().catch(function(){return{}});
+    if(!r.ok){throw new Error((j.error&&j.error.message)||('خطأ '+r.status))}
+    var parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+    var txt=parts.map(function(p){return p.text||''}).join('');
+    return parseSlots(txt);
+  }
+  throw new Error('مفيش موديل متاح للمفتاح ده.');
+}
+$('#gread').addEventListener('click',async function(){
+  var f=$('#gfile').files[0];
+  if(!gkey()){gmsg('حط مفتاح Gemini واحفظه الأول.');return}
+  if(!f){gmsg('اختار صورة الجدول الأول.');return}
+  gmsg('بيقرأ الصورة…');
+  try{
+    var out=await gemRead(f);
+    if(!out.length){gmsg('مقدرتش أطلع محاضرات من الصورة. جرّب صورة أوضح.');return}
+    GP=out;gprev();gmsg('قرأ '+out.length+' محاضرة. راجعها وعدّل اللي غلط قبل الحفظ.',1);
+  }catch(e){gmsg('مش قادر يقرأ: '+(e&&e.message?e.message:e));}
+});
+function gprev(){
+  var box=$('#gprev');
+  if(!GP.length){box.innerHTML='';return}
+  box.innerHTML='<div class="card" style="margin:12px 0 0"><h2><span class="dot"></span>اللي قراه — راجعه</h2>'+
+   GP.map(function(s,i){return'<div class="slotrow"><select data-gd="'+i+'">'+DAYN.map(function(n,ix){return'<option value="'+ix+'"'+(ix===+s.day?' selected':'')+'>'+n+'</option>'}).join('')+'</select>'+
+   '<input data-gf="'+i+'" type="time" value="'+s.from+'"><input data-gt="'+i+'" type="time" value="'+s.to+'">'+
+   '<input data-gn="'+i+'" value="'+esc(s.title)+'" placeholder="اسم">'+
+   '<button class="btn ghost sm" data-gx="'+i+'">حذف</button></div>'}).join('')+
+   '<div class="row"><button class="btn" id="gcommit">احفظ في الجدول</button><button class="btn ghost" id="gcancel">إلغاء</button></div></div>';
+}
+$('#gprev').addEventListener('input',function(e){var t=e.target,d;
+  if((d=t.dataset.gd)!=null)GP[+d].day=+t.value;
+  if((d=t.dataset.gf)!=null)GP[+d].from=t.value;
+  if((d=t.dataset.gt)!=null)GP[+d].to=t.value;
+  if((d=t.dataset.gn)!=null)GP[+d].title=t.value;
+});
+$('#gprev').addEventListener('click',function(e){
+  var x=e.target.dataset.gx;
+  if(x!=null){GP.splice(+x,1);gprev();return}
+  if(e.target.id==='gcancel'){GP=[];gprev();gmsg('اتلغى.');return}
+  if(e.target.id==='gcommit'){
+    var ok=GP.filter(function(s){return s.from&&s.to&&s.to>s.from});
+    S.slots=S.slots||[];
+    ok.forEach(function(s){S.slots.push({id:Date.now()+Math.random(),day:+s.day,from:s.from,to:s.to,title:s.title})});
+    save();GP=[];gprev();renderTimetable();renderPlan();gmsg('اتحفظت '+ok.length+' محاضرة في جدولك.',1);
+  }
+});
+
+applyTheme();renderList();ginit();
 
 </script>
 </body>
