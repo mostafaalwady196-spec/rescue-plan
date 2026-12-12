@@ -7,78 +7,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fafaf8;--ink:#141414;--mute:#6b6b66;--line:#141414;--card:#fff;--hl:#ffe500;--hlink:#141414;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101010;--ink:#f3f3ef;--mute:#9a9a94;--line:#f3f3ef;--card:#181818;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101010;--ink:#f3f3ef;--mute:#9a9a94;--line:#f3f3ef;--card:#181818;color-scheme:dark}
+<style>:root{
+  --bg:#070B14; --bg2:#0B1220; --card:#101A2B; --card2:#0D1524; --ink:#F2F6FF; --mute:#8CA0C0;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14); --accent:#2F7BFF; --accent2:#63A4FF;
+  --soft:rgba(47,123,255,.14); --hl:#2F7BFF; --ok:#3DDC97;
+  color-scheme:dark;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"]{
+  --bg:#F3F6FC; --bg2:#E9EFF9; --card:#FFFFFF; --card2:#F7F9FE; --ink:#0B1220; --mute:#5C6E8E;
+  --line:rgba(11,18,32,.09); --line2:rgba(11,18,32,.16); --accent:#1F6BF0; --accent2:#3F86FF;
+  --soft:rgba(31,107,240,.10); --hl:#FFE500; color-scheme:light;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#F3F6FC; --bg2:#E9EFF9; --card:#FFFFFF; --card2:#F7F9FE; --ink:#0B1220; --mute:#5C6E8E;
+    --line:rgba(11,18,32,.09); --line2:rgba(11,18,32,.16); --accent:#1F6BF0; --accent2:#3F86FF;
+    --soft:rgba(31,107,240,.10); --hl:#FFE500; color-scheme:light;
+  }
+}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 80px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
-h1{font-size:30px;line-height:1.2;margin:0;font-weight:700}
-h1 span{background:var(--hl);color:#141414;padding:0 8px}
-h2{font-size:19px;margin:0 0 12px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{background:none;border:0;color:var(--ink);font:600 13px inherit;font-family:inherit;padding:7px 12px;cursor:pointer}
-.seg button.on{background:var(--hl);color:#141414}
-nav{display:flex;gap:0;border-bottom:1.5px solid var(--line);margin-bottom:20px}
-nav button{flex:1;background:none;border:0;color:var(--mute);font:600 15px inherit;font-family:inherit;padding:12px 4px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-1.5px}
-nav button.on{color:var(--ink);border-bottom-color:var(--hl)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-input{width:100%;font:inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset-inline:0;top:-220px;height:520px;pointer-events:none;z-index:0;
+  background:radial-gradient(50% 60% at 50% 0%,rgba(47,123,255,.30),rgba(47,123,255,0) 70%);filter:blur(10px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(47,123,255,.06),transparent 40%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:18px 16px 110px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,var(--accent),#1B4FB0);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px -10px var(--accent)}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+h1 span{color:var(--accent2)}
+.sub{font-size:12px;color:var(--mute);margin-top:2px}
+h2{font-size:15px;margin:0 0 12px;font-weight:600;display:flex;align-items:center;gap:8px}
+h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.seg{display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--card)}
+.seg button{background:none;border:0;color:var(--mute);font:600 12px inherit;font-family:inherit;padding:6px 10px;cursor:pointer;border-radius:8px}
+.seg button.on{background:var(--soft);color:var(--accent2)}
+nav{display:flex;gap:6px;margin-bottom:18px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:5px}
+nav button{flex:1;background:none;border:0;color:var(--mute);font:600 13px inherit;font-family:inherit;padding:10px 6px;cursor:pointer;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px}
+nav button.on{background:var(--soft);color:var(--accent2);box-shadow:inset 0 0 0 1px rgba(47,123,255,.25)}
+nav svg{width:16px;height:16px;flex:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%),var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 40px -32px #000}
+:root[data-theme="light"] .card{background:var(--card);box-shadow:0 10px 30px -24px rgba(11,18,32,.5),inset 0 1px 0 rgba(255,255,255,.9)}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:5px}
+input{width:100%;font:inherit;font-family:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line2);border-radius:11px;padding:10px 11px;min-height:46px}
+input::placeholder{color:var(--mute);opacity:.7}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g .full{grid-column:1/-1}
-.btn{font:700 15px inherit;font-family:inherit;background:var(--hl);color:#141414;border:1.5px solid var(--line);border-radius:8px;padding:11px 16px;cursor:pointer;min-height:44px}
-.btn.ghost{background:none;color:var(--ink)}
-.btn.sm{padding:6px 10px;min-height:36px;font-size:13px}
+.btn{font:700 14px inherit;font-family:inherit;background:linear-gradient(180deg,var(--accent2),var(--accent));color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:11px 16px;cursor:pointer;min-height:46px;box-shadow:0 10px 24px -14px var(--accent)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.sm{padding:7px 11px;min-height:38px;font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{border:1.5px solid var(--line);border-radius:10px;padding:10px;text-align:center;background:var(--card)}
-.stat b{display:block;font-size:24px;line-height:1.2}
-.stat small{color:var(--mute);font-size:12px}
-.bar{height:10px;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:var(--hl);width:0}
-.warn{border:1.5px solid var(--line);border-inline-start:8px solid var(--hl);border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--card)}
-.day{border:1.5px solid var(--line);border-radius:10px;margin-bottom:14px;background:var(--card);overflow:hidden}
-.day.today{box-shadow:0 0 0 4px var(--hl)}
-.dh{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--line);font-weight:700}
-.dh small{font-weight:400;color:var(--mute)}
-.today .dh{background:var(--hl);color:#141414}.today .dh small{color:#141414}
-.exam .dh{background:var(--ink);color:var(--bg)}.exam .dh small{color:var(--bg)}
-.blk{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.hint{color:var(--mute);font-size:12.5px;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 65%),var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.stat small{display:block;color:var(--mute);font-size:11px;margin-bottom:6px}
+.stat b{display:block;font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.stat i{font-style:normal;font-size:11px;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:0 0 14px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;border-radius:99px}
+.warn{background:linear-gradient(180deg,rgba(47,123,255,.10),transparent),var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px}
+.warn b{display:block;margin-bottom:4px}
+.warn small{color:var(--mute);font-size:11.5px}
+.grid2{display:grid;gap:12px}
+@media(min-width:820px){.grid2{grid-template-columns:1.35fr .95fr;align-items:start}}
+.day{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 55%),var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.day.today{border-color:rgba(47,123,255,.55);box-shadow:0 0 0 1px rgba(47,123,255,.35),0 20px 50px -34px var(--accent)}
+.day.exam{border-color:var(--line2)}
+.dh{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;font-weight:600;font-size:13.5px;border-bottom:1px solid var(--line)}
+.dh small{font-weight:400;color:var(--mute);font-size:11.5px}
+.today .dh{background:linear-gradient(90deg,rgba(47,123,255,.22),rgba(47,123,255,.04))}
+.today .dh small{color:var(--accent2)}
+.exam .dh{background:linear-gradient(90deg,rgba(255,255,255,.06),transparent)}
+.blk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);margin:0;font-size:13.5px}
 .blk:last-child{border-bottom:0}
-.blk input{width:24px;min-height:24px;height:24px;accent-color:#141414;flex:none}
+.blk input{width:22px;min-height:22px;height:22px;accent-color:var(--accent);flex:none;border-radius:6px}
 .blk.dn .t{text-decoration:line-through;color:var(--mute)}
-.tm{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);min-width:88px;direction:ltr;text-align:right}
-.t{flex:1}
-.k{font-size:12px;border:1.5px solid var(--line);border-radius:20px;padding:0 8px;white-space:nowrap}
-.k.m{background:var(--hl);color:#141414}
-.empty{padding:14px;color:var(--mute)}
-.scard h3{margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tm{font-variant-numeric:tabular-nums;font-size:12px;color:var(--mute);min-width:86px;direction:ltr;text-align:right}
+.t{flex:1;min-width:0}
+.k{font-size:11px;border:1px solid var(--line2);border-radius:99px;padding:2px 9px;white-space:nowrap;color:var(--mute)}
+.k.m{background:var(--soft);color:var(--accent2);border-color:rgba(47,123,255,.35)}
+.empty{padding:14px;color:var(--mute);font-size:13px}
+.scard h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 section{display:none}section.on{display:block}
+.ins{display:grid;gap:10px}
+.ins .card{margin:0;padding:14px}
+.ins h4{margin:0 0 6px;font-size:12px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:6px}
+.ins p{margin:0;font-size:13px;line-height:1.65}
+.ins .big{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.ins .accent{color:var(--accent2)}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-size:9px;fill:var(--mute)}
+.gauge{display:grid;place-items:center}
+.gauge svg{width:100%;max-width:260px;height:auto}
+.gauge .val{font-size:34px;font-weight:700;fill:var(--ink);letter-spacing:-.02em}
+.gauge .lbl{font-size:10px;fill:var(--mute)}
+@media(max-width:640px){
+  .wrap{padding:14px 12px 96px}
+  nav{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;background:rgba(13,21,36,.92);backdrop-filter:blur(14px);border-color:var(--line2);box-shadow:0 18px 40px -20px #000}
+  :root[data-theme="light"] nav{background:rgba(255,255,255,.94)}
+  nav button{flex-direction:column;gap:3px;font-size:10.5px;padding:8px 4px}
+  nav svg{width:18px;height:18px}
+  h1{font-size:19px}
+  .stats{gap:8px}
+  .stat{padding:11px;border-radius:14px}
+  .stat b{font-size:21px}
+  .tm{min-width:74px;font-size:11px}
+}
+
+/* timetable */
+.ttgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ttgrid .full{grid-column:1/-1}
+select{width:100%;font:inherit;font-family:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line2);border-radius:11px;padding:10px 11px;min-height:46px;appearance:none}
+.cls{padding:9px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute);background:var(--soft)}
+.cls b{color:var(--accent2);font-weight:600}
+.slotrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.slotrow:last-child{border-bottom:0}
+@media(max-width:640px){.ttgrid{grid-template-columns:1fr}}
+
+/* polish */
+.stat small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat i{font-size:10px;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){
+  h1{font-size:17px}
+  .sub{display:none}
+  .logo{width:32px;height:32px;font-size:13px}
+  .seg button{padding:5px 8px;font-size:11px}
+  .stat b{font-size:20px}
+  .stat{padding:10px 9px}
+  .stat small{font-size:9.5px}
+  .stat i{font-size:9px}
+  header{margin-bottom:14px}
+}
+
+/* checkbox */
+.blk input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-height:22px;border:1.5px solid var(--line2);border-radius:7px;background:var(--card2);position:relative;cursor:pointer;flex:none;padding:0}
+.blk input[type=checkbox]:checked{background:linear-gradient(180deg,var(--accent2),var(--accent));border-color:var(--accent)}
+.blk input[type=checkbox]:checked::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <h1>خطة <span>الإنقاذ</span></h1>
+  <div class="brand">
+    <div class="logo">إن</div>
+    <div><h1>خطة <span>الإنقاذ</span></h1><div class="sub">مذاكرة على قد الأيام اللي فاضلة</div></div>
+  </div>
   <div class="seg" id="theme" role="group" aria-label="وضع العرض">
     <button data-m="auto">تلقائي</button><button data-m="light">فاتح</button><button data-m="dark">غامق</button>
   </div>
 </header>
 <nav id="nav">
-  <button data-t="data" class="on">البيانات</button>
-  <button data-t="plan">الخطة</button>
-  <button data-t="edit">تعديل الخطة</button>
+  <button data-t="data" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>البيانات</button>
+  <button data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>الخطة</button>
+  <button data-t="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>جدولي</button>
+  <button data-t="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>تعديل الخطة</button>
 </nav>
 
 <section id="data" class="on">
   <div class="card">
-    <h2>وقتك</h2>
+    <h2><span class="dot"></span>وقتك</h2>
     <div class="g">
       <div><label for="hours">ساعات المذاكرة في اليوم</label><input id="hours" type="number" min="0.5" max="20" step="0.5" inputmode="decimal"></div>
       <div><label for="todayH">ساعات النهاردة بس (اختياري)</label><input id="todayH" type="number" min="0" max="20" step="0.5" inputmode="decimal" placeholder="زي باقي الأيام"></div>
@@ -86,7 +178,7 @@ section{display:none}section.on{display:block}
     </div>
   </div>
   <div class="card">
-    <h2>إضافة مادة</h2>
+    <h2><span class="dot"></span>إضافة مادة</h2>
     <div class="g">
       <div class="full"><label for="n">اسم المادة</label><input id="n" placeholder="مثلاً: فيزياء"></div>
       <div class="full"><label for="d">تاريخ الامتحان</label><input id="d" type="date"></div>
@@ -98,8 +190,10 @@ section{display:none}section.on{display:block}
     <div class="row"><button class="btn" id="add">إضافة المادة</button></div>
     <p class="hint" id="addmsg"></p>
   </div>
-  <div class="card"><h2>موادك</h2><div id="list"></div></div>
-  <button class="btn" id="go" style="width:100%">اعمل الخطة</button>
+  <div class="card"><h2><span class="dot"></span>موادك</h2><div id="list"></div></div>
+  <div class="row"><button class="btn" id="exp">تصدير نسخة</button><button class="btn ghost" id="reset">ابدأ من الأول</button></div>
+  <p class="hint" id="datamsg"></p>
+  <div class="row"><button class="btn" id="go" style="width:100%">اعمل الخطة</button></div>
 </section>
 
 <section id="plan"><div id="planbox"></div></section>
@@ -108,20 +202,29 @@ section{display:none}section.on{display:block}
   <p class="hint" style="margin:0 0 12px">نسيت مادة أو كمية؟ زوّدها هنا والخطة تتعدل لوحدها. بياناتك بتتحفظ تلقائياً.</p>
   <div id="cards"></div>
   <button class="btn" id="newsub">+ مادة جديدة</button>
-  <div class="card" style="margin-top:16px">
-    <h2>بياناتك</h2>
-    <div class="row">
-      <button class="btn ghost sm" id="exp">تصدير نسخة</button>
-      <button class="btn ghost sm" id="reset">ابدأ من الأول</button>
+</section>
+
+<section id="tt">
+  <div class="card">
+    <h2><span class="dot"></span>محاضراتك في الأسبوع</h2>
+    <p class="hint" style="margin:0 0 12px">ضيف مواعيد محاضراتك، والخطة هتبعد عنها وما تحطش مذاكرة فوقها.</p>
+    <div class="ttgrid">
+      <div class="full"><label for="slotday">اليوم</label><select id="slotday"><option value="6">السبت</option><option value="0">الأحد</option><option value="1">الاثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option></select></div>
+      <div><label for="slotfrom">من</label><input id="slotfrom" type="time" value="09:00"></div>
+      <div><label for="slotto">إلى</label><input id="slotto" type="time" value="10:00"></div>
+      <div class="full"><label for="slottitle">اسم المحاضرة (اختياري)</label><input id="slottitle" placeholder="مثلاً: CT عملي"></div>
     </div>
-    <p class="hint" id="datamsg"></p>
+    <div class="row"><button class="btn" id="addslot">ضيف المحاضرة</button></div>
+    <p class="hint" id="ttmsg"></p>
   </div>
+  <div class="card"><h2><span class="dot"></span>الجدول</h2><div id="ttlist"></div></div>
 </section>
 </div>
 
 <script>
+
 var KEY='rescue-plan-v1',$=function(s){return document.querySelector(s)};
-var S={hours:4,todayH:'',start:'16:00',subs:[],done:{},doneMin:{},theme:'auto'};
+var S={hours:4,todayH:'',start:'16:00',subs:[],done:{},doneMin:{},slots:[],theme:'auto'};
 try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -137,7 +240,7 @@ function applyTheme(){document.documentElement.setAttribute('data-theme',S.theme
 $('#theme').addEventListener('click',function(e){var m=e.target.dataset.m;if(m){S.theme=m;save();applyTheme()}});
 
 /* tabs */
-function tab(t){document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===t)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(t==='plan')renderPlan();if(t==='edit')renderEdit();window.scrollTo(0,0)}
+function tab(t){document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===t)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(t==='plan')renderPlan();if(t==='edit')renderEdit();if(t==='tt')renderTimetable();window.scrollTo(0,0)}
 $('#nav').addEventListener('click',function(e){if(e.target.dataset.t)tab(e.target.dataset.t)});
 $('#go').addEventListener('click',function(){tab('plan')});
 
@@ -160,6 +263,8 @@ $('#add').addEventListener('click',function(){
 });
 
 /* planner */
+function toMin(s){var a=String(s||'0:0').split(':');return(+a[0]||0)*60+(+a[1]||0)}
+function busyFor(d){var wd=d.getDay();return(S.slots||[]).filter(function(s){return+s.day===wd}).map(function(s){return{a:toMin(s.from),b:toMin(s.to),title:s.title||''}}).sort(function(x,y){return x.a-y.a})}
 function build(){
   var T=new Date();T=new Date(T.getFullYear(),T.getMonth(),T.getDate());
   var it=S.subs.filter(function(s){return s.name&&s.date}).map(function(s){
@@ -171,40 +276,89 @@ function build(){
   var last=Math.max.apply(null,it.map(function(x){return+x.ex}));
   var sp=(S.start||'16:00').split(':'),startMin=(+sp[0])*60+(+sp[1]||0);
   for(var d=new Date(T);+d<=last;d=ad(d,1)){
-    var cap=Math.round(((+d===+T&&S.todayH!==''&&S.todayH!=null)?+S.todayH:+S.hours||0)*60),left=cap,map={},order=[];
-    while(left>=5){
+    var busy=busyFor(d);
+    var want=Math.round(((+d===+T&&S.todayH!==''&&S.todayH!=null)?+S.todayH:+S.hours||0)*60);
+    var classMin=0;busy.forEach(function(b){var o=Math.min(b.b,startMin+want)-Math.max(b.a,startMin);if(o>0)classMin+=o});
+    var cap=Math.max(0,want-classMin),left=cap,blocks=[],map={},order=[];
+    var t=startMin,guard=0;
+    while(left>=5&&guard++<80){
       var c=it.filter(function(x){return x.ex>d&&x.rem>0});
       if(!c.length)break;
       c.sort(function(a,b){return b.rem/Math.max(1,Math.round((b.ex-d)/864e5))-a.rem/Math.max(1,Math.round((a.ex-d)/864e5))});
       var x=c[0],kind=x.rem>x.me?'st':'me',room=kind==='st'?x.rem-x.me:x.rem,ch=Math.min(room,left,45);
-      var k=x.id+'|'+kind;if(!map[k]){map[k]={id:x.id,name:x.name,kind:kind,min:0};order.push(k)}
-      map[k].min+=ch;x.rem-=ch;if(kind==='st')x.st-=ch;else x.me-=ch;left-=ch;
+      if(ch<5)break;
+      var g2=0;while(g2++<40){var hit=busy.filter(function(b){return t<b.b&&t+ch>b.a})[0];if(!hit)break;t=hit.b+10}
+      if(t+ch>24*60)break;
+      var base=ds(d)+'|'+x.id+'|'+kind,cur=map[base];
+      if(cur&&t===cur.to+10){cur.min+=ch;cur.to=t+ch}
+      else{var n=0,key=base;while(map[key]){n++;key=base+'#'+n}var blk={key:key,id:x.id,name:x.name,kind:kind,min:ch,from:t,to:t+ch};map[key]=blk;blocks.push(blk);order.push(key)}
+      x.rem-=ch;if(kind==='st')x.st-=ch;else x.me-=ch;left-=ch;out.total+=ch;
+      t=t+ch+10;
     }
-    var t=startMin,blocks=order.map(function(k){var b=map[k];b.from=t;b.to=t+b.min;t=b.to+10;b.key=ds(d)+'|'+k;out.total+=b.min;return b});
+    blocks.sort(function(a,b){return a.from-b.from});
     var exams=it.filter(function(x){return+x.ex===+d}).map(function(x){return x.name});
-    out.days.push({d:new Date(d),isToday:+d===+T,blocks:blocks,exams:exams,used:cap-left});
+    out.days.push({d:new Date(d),isToday:+d===+T,blocks:blocks,exams:exams,used:cap-left,classMin:classMin,busy:busy});
   }
   out.short=it.filter(function(x){return x.rem>0&&+x.ex>=+T}).map(function(x){return{name:x.name,min:x.rem}});
   return out;
 }
+
+function chartSvg(days){
+  var w=560,h=150,pad=10,n=Math.max(days.length-1,1);
+  var max=Math.max.apply(null,days.map(function(d){return d.used||0}).concat([1]));
+  var pts=days.map(function(d,i){return[pad+(w-2*pad)*i/n,h-24-((h-56)*((d.used||0)/max))]});
+  var line=pts.map(function(p,i){return(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+  var area=line+' L '+pts[pts.length-1][0].toFixed(1)+' '+(h-18)+' L '+pts[0][0].toFixed(1)+' '+(h-18)+' Z';
+  var step=Math.max(1,Math.ceil(days.length/5));
+  var labels=days.map(function(d,i){return(i%step===0||i===days.length-1)?'<text x="'+pts[i][0].toFixed(1)+'" y="'+(h-4)+'" text-anchor="middle">'+d.d.getDate()+'</text>':''}).join('');
+  return'<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="دقائق المذاكرة كل يوم">'+
+    '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+area+'" fill="url(#ag)"/>'+
+    '<path d="'+line+'" fill="none" stroke="#63A4FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+
+    pts.map(function(p){return'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.5" fill="#63A4FF"/>'}).join('')+labels+'</svg>';
+}
+function gaugeSvg(pct){
+  var r=64,c=Math.PI*r,dash=(c*Math.min(100,Math.max(0,pct))/100).toFixed(1);
+  return'<svg viewBox="0 0 180 118" role="img" aria-label="'+pct+'٪ اتنفّذ">'+
+    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="15" stroke-linecap="round"/>'+
+    '<path d="M 26 92 A 64 64 0 0 1 154 92" fill="none" stroke="#2F7BFF" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+dash+' '+c.toFixed(1)+'"/>'+
+    '<text class="val" x="90" y="84" text-anchor="middle">'+pct+'٪</text>'+
+    '<text class="lbl" x="90" y="106" text-anchor="middle">من الخطة اتنفّذ</text></svg>';
+}
 function renderPlan(){
   var P=build(),box=$('#planbox');
-  if(!P.days.length){box.innerHTML='<div class="card"><h2>مفيش خطة لسه</h2><p class="hint">أضف مادة بتاريخ امتحان من تبويب «البيانات».</p></div>';return}
+  if(!P.days.length){box.innerHTML='<div class="card"><h2><span class="dot"></span>مفيش خطة لسه</h2><p class="hint">أضف مادة بتاريخ امتحان من تبويب «البيانات».</p></div>';return}
   var done=0;P.days.forEach(function(d){d.blocks.forEach(function(b){if(S.done[b.key])done+=b.min})});
   var pct=P.total?Math.round(done/P.total*100):0,left=P.days.filter(function(d){return+d.d>=+P.days[0].d}).length;
-  var h='<div class="stats"><div class="stat"><b>'+Math.round(P.total/6)/10+'</b><small>ساعة مذاكرة</small></div><div class="stat"><b>'+left+'</b><small>يوم في الخطة</small></div><div class="stat"><b>'+pct+'٪</b><small>اتنفّذ</small></div></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
-  if(P.short.length){
-    var sm=P.short.reduce(function(a,b){return a+b.min},0);
-    h+='<div class="warn"><b>الوقت مش كفاية: ناقص حوالي '+dur(sm)+'.</b><br>مش هتخلص: '+P.short.map(function(s){return esc(s.name)+' ('+dur(s.min)+')'}).join('، ')+'.<br><small>الحل: زوّد ساعات المذاكرة في اليوم، أو قلّل الكمية من «تعديل الخطة».</small></div>';
-  }
-  h+=P.days.map(function(d){
+  var remainH=Math.round((P.total-done)/6)/10,totalH=Math.round(P.total/6)/10;
+  var maxDay=P.days.reduce(function(a,d){return d.used>a.used?d:a},P.days[0]);
+  var firstExam=null;P.days.forEach(function(d){if(!firstExam&&d.exams.length)firstExam=d});
+  var h='<div class="stats">'+
+    '<div class="stat"><small>ساعات فاضلة</small><b>'+remainH+'</b><i>ساعة مذاكرة</i></div>'+
+    '<div class="stat"><small>أيام في الخطة</small><b>'+left+'</b><i>لحد آخر امتحان</i></div>'+
+    '<div class="stat"><small>اتنفّذ</small><b>'+pct+'٪</b><i>من '+totalH+' ساعة</i></div></div>';
+  h+='<div class="grid2"><div class="card"><h2><span class="dot"></span>دقائق المذاكرة كل يوم</h2>'+chartSvg(P.days)+'</div>'+
+     '<div class="card"><h2><span class="dot"></span>نسبة الإنجاز</h2><div class="gauge">'+gaugeSvg(pct)+'</div><div class="bar"><i style="width:'+pct+'%"></i></div></div></div>';
+  var daysHtml=P.days.map(function(d){
     var cls='day'+(d.isToday?' today':'')+(d.exams.length?' exam':'');
     var head='<div class="dh"><span>'+(d.isToday?'النهاردة · ':'')+fd(d.d)+(d.exams.length?' · امتحان '+esc(d.exams.join(' و')):'')+'</span><small>'+dur(d.used)+'</small></div>';
+    var clsline=(d.busy&&d.busy.length)?'<div class="cls">محاضرات: '+d.busy.map(function(b){return hm(b.a)+'–'+hm(b.b)}).join(' · ')+'</div>':'';
     var body=d.blocks.length?d.blocks.map(function(b){
       return'<label class="blk'+(S.done[b.key]?' dn':'')+'"><input type="checkbox" data-k="'+esc(b.key)+'" data-id="'+esc(b.id)+'" data-min="'+b.min+'"'+(S.done[b.key]?' checked':'')+'><span class="tm">'+hm(b.from)+' – '+hm(b.to)+'</span><span class="t">'+esc(b.name)+'</span><span class="k'+(b.kind==='me'?' m':'')+'">'+(b.kind==='me'?'حفظ شيتات':'مذاكرة')+' · '+dur(b.min)+'</span></label>'}).join(''):'<div class="empty">'+(d.exams.length?'يوم الامتحان. راجع ملخصاتك وارتاح.':'مفيش مذاكرة اليوم ده.')+'</div>';
-    return'<div class="'+cls+'">'+head+body+'</div>'}).join('');
+    return'<div class="'+cls+'">'+head+clsline+body+'</div>'}).join('');
+  var ins='<div class="ins">';
+  if(P.short.length){
+    var sm=P.short.reduce(function(a,b){return a+b.min},0);
+    ins+='<div class="card"><h4>الوقت مش كفاية</h4><p>ناقص حوالي <span class="accent">'+dur(sm)+'</span>.</p><p class="hint">مش هتخلص: '+P.short.map(function(s){return esc(s.name)+' ('+dur(s.min)+')'}).join('، ')+'.</p><p class="hint">زوّد ساعات المذاكرة، أو قلّل الكمية من «تعديل الخطة».</p></div>';
+  }else{
+    ins+='<div class="card"><h4>الوقت كفاية</h4><p class="accent">كل حاجة داخلة في الخطة.</p></div>';
+  }
+  ins+='<div class="card"><h4>أول امتحان</h4><p class="big">'+(firstExam?esc(firstExam.exams.join(' و ')):'—')+'</p><p class="hint">'+(firstExam?fd(firstExam.d):'')+'</p></div>';
+  ins+='<div class="card"><h4>أطول يوم</h4><p class="big">'+dur(maxDay.used)+'</p><p class="hint">'+fd(maxDay.d)+'</p></div></div>';
+  h+='<div class="grid2"><div><h2><span class="dot"></span>المهام يوم بيوم</h2>'+daysHtml+'</div>'+ins+'</div>';
   box.innerHTML=h;
 }
+
 $('#planbox').addEventListener('change',function(e){var k=e.target.dataset.k;if(!k)return;var id=e.target.dataset.id,mn=+e.target.dataset.min||0;S.doneMin=S.doneMin||{};if(e.target.checked){S.done[k]=1;S.doneMin[id]=(S.doneMin[id]||0)+mn}else{delete S.done[k];S.doneMin[id]=Math.max(0,(S.doneMin[id]||0)-mn)}save();renderPlan()});
 
 /* edit plan */
@@ -225,6 +379,27 @@ $('#cards').addEventListener('click',function(e){
 });
 $('#newsub').addEventListener('click',function(){S.subs.push({id:Date.now()+Math.random(),name:'',date:'',units:0,uMin:60,sheets:0,sMin:30});save();renderEdit();renderList()});
 
+
+/* timetable */
+var DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+function renderTimetable(){
+  var box=$('#ttlist'),slots=(S.slots||[]).slice().sort(function(a,b){return(+a.day)-(+b.day)||toMin(a.from)-toMin(b.from)});
+  if(!slots.length){box.innerHTML='<p class="empty" style="padding:0">مفيش محاضرات مسجّلة. ضيف مواعيدك من فوق والخطة هتبعد عنها.</p>';return}
+  box.innerHTML=slots.map(function(s){return'<div class="blk" style="padding-inline:0"><span class="t"><b>'+DAYN[+s.day]+'</b>'+(s.title?' · '+esc(s.title):'')+'</span><span class="tm">'+esc(s.from)+' – '+esc(s.to)+'</span><button class="btn ghost sm" data-delslot="'+esc(s.id)+'">حذف</button></div>'}).join('');
+}
+$('#addslot').addEventListener('click',function(){
+  var d=$('#slotday').value,f=$('#slotfrom').value,t=$('#slotto').value,ti=$('#slottitle').value.trim(),m=$('#ttmsg');
+  if(!f||!t){m.textContent='حدد وقت البداية والنهاية.';return}
+  if(toMin(t)<=toMin(f)){m.textContent='وقت النهاية لازم يكون بعد البداية.';return}
+  S.slots=S.slots||[];
+  S.slots.push({id:Date.now()+Math.random(),day:+d,from:f,to:t,title:ti});
+  save();$('#slottitle').value='';m.textContent='اتضافت: '+DAYN[+d]+' '+f+'–'+t+'.';renderTimetable();renderPlan();
+});
+$('#ttlist').addEventListener('click',function(e){
+  var id=e.target.dataset.delslot;if(id==null)return;
+  S.slots=(S.slots||[]).filter(function(s){return String(s.id)!==String(id)});save();renderTimetable();renderPlan();
+});
+
 $('#exp').addEventListener('click',function(){
   try{
     var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
@@ -236,13 +411,14 @@ $('#exp').addEventListener('click',function(){
 $('#reset').addEventListener('click',function(){
   if(!confirm('هتمسح كل المواد والخطة والعلامات. متأكد؟'))return;
   try{localStorage.removeItem(KEY)}catch(e){}
-  S={hours:4,todayH:'',start:'16:00',subs:[],done:{},doneMin:{},theme:'auto'};
+  S={hours:4,todayH:'',start:'16:00',subs:[],done:{},doneMin:{},slots:[],theme:'auto'};
   save();
   $('#hours').value=S.hours;$('#todayH').value=S.todayH;$('#start').value=S.start;
-  renderList();renderEdit();tab('data');
+  renderList();renderEdit();renderTimetable();tab('data');
   $('#datamsg').textContent='اتمسح كله. ابدأ من جديد.';
 });
 applyTheme();renderList();
+
 </script>
 </body>
 </html>
